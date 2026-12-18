@@ -10,7 +10,7 @@
    Replace this URL after deploying the script.
 ========================================= */
 
-const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzd07J_nEd9EVfh6U_8a4nZYsBKUDovwqASXUAvGPYyyBlOs06dkOONRbOyCxpMhfE0HQ/exec";
 
 
 /* =========================================
@@ -258,25 +258,23 @@ if (contactForm) {
         showFormMessage("Sending your enquiry. Please wait...", "success");
 
         try {
-            const response = await fetch(GOOGLE_SCRIPT_URL, {
-                method: "POST",
-                body: JSON.stringify(enquiry)
-            });
+           
+await fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(enquiry)
+});
 
-            const result = await response.json();
+showFormMessage(
+    "Your enquiry has been submitted. If you do not receive a response, please contact us by WhatsApp.",
+    "success"
+);
 
-            if (!response.ok || !result.success) {
-                throw new Error(
-                    result.message || "We could not send your enquiry."
-                );
-            }
+contactForm.reset();
 
-            showFormMessage(
-                "Thank you! Your enquiry has been sent successfully. Our team will get back to you.",
-                "success"
-            );
-
-            contactForm.reset();
 
         } catch (error) {
             console.error("Contact form error:", error);
