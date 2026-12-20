@@ -30,8 +30,8 @@
 
     <!-- Website Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
-</head>
-<!-- KEEM PRO SOLUTION LTD - Local Business Structured Data -->
+
+    <!-- KEEM PRO SOLUTION LTD - Local Business Structured Data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,6 +56,8 @@
   }
 }
 </script>
+</head>
+
 <body>
 
     <!-- ANNOUNCEMENT BAR -->
@@ -80,7 +82,8 @@
                 <img
                     class="brand-logo"
                     src="images/keem-pro-logo.png"
-                    alt="KEEM PRO SOLUTION LTD logo">
+                    alt="KEEM PRO SOLUTION LTD logo"
+                    loading="lazy">
 
                 <span class="brand-copy">
                     <strong>KEEM PRO</strong>
@@ -162,14 +165,13 @@
                             <span class="gradient-text">in Lagos, Nigeria.</span>
                             Smarter Mobility Solutions.
                         </h1>
-
                     <p class="hero-description">
                         KEEM PRO SOLUTION LTD provides GPS vehicle tracking
                         solutions in Lagos, Nigeria, alongside asset management,
                         Internet of Things (IoT), Machine-to-Machine (M2M),
                         mobility platform integration and other technology
-                        and business solutions.We Help customers explore 
-                        smarter ways to work and move.....
+                        and business solutions. We help customers explore
+                        smarter ways to work and move.
                     </p>
                     
                     <div class="hero-actions">
@@ -937,7 +939,7 @@
 
             <article class="device-card reveal reveal-delay-1">
                 <div class="device-image">
-                    <img src="images/Vehicle camera.png"
+                    <img src="images/Vehicle camera adjusted.png"
                          alt="Vehicle camera and monitoring equipment" loading="lazy">
                 </div>
                 <div class="device-info">
@@ -1085,6 +1087,252 @@
 
     </div>
 </section>
+
+<!-- =========================================
+     FREQUENTLY ASKED QUESTIONS
+========================================= -->
+
+<section class="faq-section" id="faq">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Frequently Asked Questions(FAQs)</h2>
+            <p>
+                Find answers to common questions about our
+                tracking and technology solutions.
+            </p>
+        </div>
+
+        <div class="faq-container">
+
+            <details class="faq-item">
+                <summary>
+                    What information should I provide when enquiring
+                    about a vehicle tracking solution?
+                </summary>
+                <p>
+                    It helps to provide your vehicle type, the number
+                    of vehicles you want to track and what you want
+                    to achieve with the tracking solution. This helps
+                    us understand your requirements.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    Can KEEM PRO help businesses monitor multiple
+                    vehicles or assets?
+                </summary>
+                <p>
+                    Yes. We provide fleet-related tracking and asset
+                    management solutions. Contact our team with
+                    details of your vehicles or assets to discuss
+                    your requirements.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    How do I know which tracking device is suitable
+                    for my vehicle?
+                </summary>
+                <p>
+                    The appropriate device depends on your vehicle
+                    and intended use. Share your vehicle details
+                    with our team so we can discuss a suitable option.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    Can I enquire about a tracking solution before
+                    making a purchase?
+                </summary>
+                <p>
+                    Absolutely. You can contact us to discuss your
+                    needs, ask questions and request information
+                    before deciding whether to proceed.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    Can KEEM PRO provide solutions for different
+                    types of business assets?
+                </summary>
+                <p>
+                    We offer asset management and tracking solutions.
+                    Tell us about the assets you want to monitor and
+                    your business requirements so we can discuss
+                    the available options.
+                </p>
+            </details>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- =========================================
+     CUSTOMER REVIEWS
+========================================= -->
+
+<section class="reviews-section" id="reviews">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>See what our customers say</h2>
+            <p>
+                Your experience matters to us. Share your feedback
+                and help others learn about KEEM PRO.
+            </p>
+        </div>
+         <div class="eyebrow">
+                            <span class="eyebrow-line"></span>
+                            CUSTOMER REVIEWS
+                        </div>
+                      
+        <!-- Reviews will appear here automatically -->
+        <div class="reviews-container" id="reviewsContainer">
+             
+            <p class="reviews-loading">
+                Customer reviews will appear here.
+            </p>
+        </div>
+<br>
+<br>
+        <!-- Customer Review Form -->
+        <div class="review-form-wrapper">
+
+            <div class="review-form-heading">
+                <h3>Share Your Experience</h3>
+                <p>
+                    Have you purchased from us or tried our services?
+                    We'd love to hear from you.
+                </p>
+            </div>
+
+            <form id="reviewForm">
+
+                <div class="form-group">
+                    <label for="reviewService">
+                        1. Which product or service did you use?
+                    </label>
+
+                    <select id="reviewService" name="service" required>
+                        <option value="">Select a service</option>
+                        <option value="GPS Vehicle Tracking">
+                            GPS Vehicle Tracking
+                        </option>
+                        <option value="Asset Management">
+                            Asset Management
+                        </option>
+                        <option value="IoT / M2M Solutions">
+                            IoT / M2M Solutions
+                        </option>
+                        <option value="GIS Solutions">
+                            GIS Solutions
+                        </option>
+                        <option value="Other">
+                            Other
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewRating">
+                        2. How would you rate your experience?
+                    </label>
+
+                    <select id="reviewRating" name="rating" required>
+                        <option value="">Choose your rating</option>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Average</option>
+                        <option value="2">2 - Below expectations</option>
+                        <option value="1">1 - Poor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewRecommend">
+                        3. Would you recommend KEEM PRO to others?
+                    </label>
+
+                    <select id="reviewRecommend" name="recommend" required>
+                        <option value="">Select an answer</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Maybe">Maybe</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewName">
+                        Your name (optional)
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reviewName"
+                        name="name"
+                        placeholder="Enter your name"
+                        maxlength="60"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewMessage">
+                        Write your review
+                    </label>
+
+                    <textarea
+                        id="reviewMessage"
+                        name="review"
+                        placeholder="Tell us about your experience..."
+                        rows="5"
+                        minlength="10"
+                        maxlength="1000"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group review-consent">
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="reviewConsent"
+                            required
+                        >
+                        I agree that my review may be displayed publicly
+                        on the KEEM PRO website.
+                    </label>
+                </div>
+
+                <!-- Spam protection: leave this field empty -->
+                <div class="review-honeypot" aria-hidden="true">
+                    <input
+                        type="text"
+                        id="reviewWebsite"
+                        tabindex="-1"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    id="reviewSubmitBtn">
+                    Submit Review
+                </button>
+
+                <p id="reviewFormStatus" aria-live="polite"></p>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
         <!-- =====================================
              HOW IT WORKS
         ====================================== -->
@@ -1405,7 +1653,6 @@
 
                         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
 
-                        <h3>Send an Enquiry</h3>
                         <p>Your message will be sent securely to our company email.</p>
 
 
@@ -1439,7 +1686,8 @@
                     <img
                         class="brand-logo"
                         src="images/keem-pro-logo.png"
-                        alt="KEEM PRO SOLUTION LTD logo">
+                        alt="KEEM PRO SOLUTION LTD logo"
+                        loading="lazy">
 
                     <span class="brand-copy">
                         <strong>KEEM PRO</strong>
@@ -1514,7 +1762,7 @@
                         <small>PHONE</small>
 
                         <a href="tel:+2348032022779">
-                            0803 202 2779
+                            0803 202 2779 / 0909 999 1777
                         </a>
                     </div>
 

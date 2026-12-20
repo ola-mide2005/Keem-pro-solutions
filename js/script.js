@@ -292,3 +292,192 @@ contactForm.reset();
         }
     });
 }
+
+/* =========================================
+   KEEM PRO CUSTOMER REVIEW SYSTEM
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const REVIEW_SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbyWns1JReethV2foNs4iE6m42j6orYMkrkNwS5HgEIo9UTsLV5-lucHjABgAQiKGzbT/exec";
+
+    const reviewForm = document.getElementById("reviewForm");
+    const reviewsContainer =
+        document.getElementById("reviewsContainer");
+
+    const reviewStatus =
+        document.getElementById("reviewFormStatus");
+
+    const submitButton =
+        document.getElementById("reviewSubmitBtn");
+
+    // Stop if the review section is not on this page
+    if (!reviewForm || !reviewsContainer) return;
+
+
+    // =====================================
+    // DISPLAY CUSTOMER REVIEWS
+    // =====================================
+
+    function displayReviews(reviews) {
+
+        reviewsContainer.innerHTML = "";
+
+        if (!reviews || reviews.length === 0) {
+            const message = document.createElement("p");
+            message.className = "reviews-loading";
+            message.textContent =
+                "Be the first to share your experience with KEEM PRO.";
+
+            reviewsContainer.appendChild(message);
+            return;
+        }
+
+        reviews.forEach(function (review) {
+
+            const card = document.createElement("article");
+            card.className = "review-card";
+
+            const stars = document.createElement("div");
+            stars.className = "review-stars";
+            stars.textContent =
+                "★".repeat(Math.max(0, Math.min(5, Number(review.rating)))) +
+                "☆".repeat(5 - Math.max(0, Math.min(5, Number(review.rating))));
+
+            const message = document.createElement("p");
+            message.textContent = review.review;
+
+            const customerName = document.createElement("h4");
+            customerName.textContent = review.name || "Anonymous";
+
+            const service = document.createElement("span");
+            service.textContent =
+                review.service + (review.date ? " · " + review.date : "");
+
+            card.appendChild(stars);
+            card.appendChild(message);
+            card.appendChild(customerName);
+            card.appendChild(service);
+
+            reviewsContainer.appendChild(card);
+
+        });
+    }
+
+
+    // =====================================
+    // LOAD REVIEWS FROM GOOGLE SHEETS
+    // =====================================
+
+    function loadReviews() {
+
+        const callbackName =
+            "keemProReviews_" + Date.now();
+
+        const script = document.createElement("script");
+
+        window[callbackName] = function (reviews) {
+
+            displayReviews(reviews);
+
+            delete window[callbackName];
+            script.remove();
+
+        };
+
+        script.onerror = function () {
+
+            reviewsContainer.textContent =
+                "Reviews could not be loaded. Please try again later.";
+
+            delete window[callbackName];
+            script.remove();
+
+        };
+
+        script.src =
+            REVIEW_SCRIPT_URL +
+            "?callback=" + callbackName +
+            "&t=" + Date.now();
+
+        document.body.appendChild(script);
+    }
+
+
+    // =====================================
+    // SUBMIT CUSTOMER REVIEW
+    // =====================================
+
+    reviewForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (!reviewForm.reportValidity()) return;
+
+        const honeypot =
+            document.getElementById("reviewWebsite");
+
+        if (honeypot && honeypot.value.trim() !== "") {
+            return;
+        }
+
+        const formData = new FormData(reviewForm);
+
+        const data = new URLSearchParams();
+
+        data.append("service", formData.get("service"));
+        data.append("rating", formData.get("rating"));
+        data.append("recommend", formData.get("recommend"));
+        data.append("name", formData.get("name") || "");
+        data.append("review", formData.get("review"));
+        data.append("website", honeypot ? honeypot.value : "");
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        reviewStatus.textContent = "";
+
+        try {
+
+            await fetch(REVIEW_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type":
+                        "application/x-www-form-urlencoded;charset=UTF-8"
+                },
+                body: data.toString()
+            });
+
+            reviewStatus.textContent =
+                "Thank you! Your review has been submitted. It may take a moment to appear.";
+
+            reviewStatus.style.color = "#16803c";
+
+            reviewForm.reset();
+
+            // Refresh reviews after the submission
+            setTimeout(loadReviews, 3000);
+
+        } catch (error) {
+
+            reviewStatus.textContent =
+                "We couldn't submit your review. Please try again.";
+
+            reviewStatus.style.color = "#d93025";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Review";
+
+        }
+
+    });
+
+
+    // Load reviews when the page opens
+    loadReviews();
+
+});
